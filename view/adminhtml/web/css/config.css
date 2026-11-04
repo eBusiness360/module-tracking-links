@@ -1,0 +1,40 @@
+/*
+ * Maxcode_TrackingLinks : groupe « Tracking links » de Boutiques > Configuration > Ventes > Paramètres d'expédition.
+ *
+ * Le tableau des transporteurs est large. Sans ces règles, il élargit toute la page et la colonne des libellés est
+ * écrasée jusqu'à une lettre par ligne.
+ */
+
+/* Les libellés du groupe gardent une largeur lisible. */
+#row_shipping_maxcode_tracking_links_enabled > td.label,
+#row_shipping_maxcode_tracking_links_rules > td.label {
+    min-width: 180px;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+/* Le tableau défile dans sa zone, il ne pousse pas la page. */
+#row_shipping_maxcode_tracking_links_rules > td.value {
+    max-width: 0;
+    width: 100%;
+}
+
+#row_shipping_maxcode_tracking_links_rules .admin__control-table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Colonnes : l'adresse et le message ont besoin de place, les autres restent compactes. */
+#row_shipping_maxcode_tracking_links_rules .admin__control-table input[name$="[match]"],
+#row_shipping_maxcode_tracking_links_rules .admin__control-table input[name$="[label]"],
+#row_shipping_maxcode_tracking_links_rules .admin__control-table input[name$="[pattern]"] {
+    min-width: 110px;
+}
+
+#row_shipping_maxcode_tracking_links_rules .admin__control-table input[name$="[url]"] {
+    min-width: 280px;
+}
+
+#row_shipping_maxcode_tracking_links_rules .admin__control-table input[name$="[hint]"] {
+    min-width: 200px;
+}

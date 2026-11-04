@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ */
+
+ Compte client > Livraisons de la commande : Magento affiche en texte simple le numéro d'un suivi « personnalisé ».
+ Le gabarit du module en fait un lien vers le site du transporteur quand une règle s'applique.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="shipment_items" template="Maxcode_TrackingLinks::shipping/items.phtml">
+            <arguments>
+                <argument name="view_model" xsi:type="object">Maxcode\TrackingLinks\ViewModel\AccountLinks</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

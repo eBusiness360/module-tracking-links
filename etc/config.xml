@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ */
+
+ Transporteurs préréglés : GEODIS (page « espace destinataire », demande le code postal), GLS, Chronopost.
+ Modifiables dans Boutiques > Configuration > Ventes > Paramètres d'expédition > Tracking links.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <shipping>
+            <maxcode_tracking_links>
+                <enabled>1</enabled>
+                <rules>{"geodis":{"match":"geodis","label":"GEODIS","url":"https://espace-client.geodis.com/services/destinataires/#/fr/suivi/{number}","pattern":"^1G[A-Z0-9]{10}$","hint":"Enter the delivery postcode on the carrier page"},"gls":{"match":"gls","label":"GLS","url":"https://gls-group.eu/FR/fr/suivi-colis?match={number}","pattern":"","hint":""},"chronopost":{"match":"chronopost","label":"Chronopost","url":"https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={number}","pattern":"","hint":""}}</rules>
+            </maxcode_tracking_links>
+        </shipping>
+    </default>
+</config>

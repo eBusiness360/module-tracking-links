@@ -1,0 +1,109 @@
+<?php
+/**
+ * Copie de Magento_Shipping::items.phtml (module-shipping). Différences : un numéro de suivi « personnalisé »
+ * devient un lien vers le site du transporteur quand une règle de Maxcode_TrackingLinks s'applique ; les
+ * liens « Suivre cette livraison » et numéros non personnalisés sont de vrais liens (nouvel onglet) au lieu
+ * de la fenêtre « popupWindow » de Magento, absente des thèmes sans RequireJS (Breeze).
+ *
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_TrackingLinks
+ */
+//phpcs:disable Magento2.Templates.ThisInTemplate.FoundThis
+//phpcs:disable Magento2.Files.LineLength.MaxExceeded
+?>
+<?php /** @var \Magento\Shipping\Block\Items $block */ ?>
+<?php /** @var \Maxcode\TrackingLinks\ViewModel\AccountLinks $trackingLinks */ ?>
+<?php $trackingLinks = $block->getData('view_model') ?>
+<?php  $_order = $block->getOrder() ?>
+<div class="actions-toolbar">
+    <?php if ($_order->getTracksCollection()->count()) : ?>
+        <?= $block->getChildHtml('track-all-link') ?>
+    <?php endif; ?>
+    <a href="<?= $block->escapeUrl($block->getPrintAllShipmentsUrl($_order)) ?>"
+       class="action print"
+       target="_blank"
+       rel="noopener">
+        <span><?= $block->escapeHtml(__('Print All Shipments')) ?></span>
+    </a>
+</div>
+<?php foreach ($_order->getShipmentsCollection() as $_shipment) : ?>
+    <div class="order-title">
+        <strong><?= $block->escapeHtml(__('Shipment #')) ?><?= $block->escapeHtml($_shipment->getIncrementId()) ?></strong>
+        <a href="<?= $block->escapeUrl($block->getPrintShipmentUrl($_shipment)) ?>"
+           class="action print"
+           target="_blank"
+           rel="noopener">
+            <span><?= $block->escapeHtml(__('Print Shipment')) ?></span>
+        </a>
+        <a href="<?= $block->escapeUrl($this->helper(Magento\Shipping\Helper\Data::class)->getTrackingPopupUrlBySalesModel($_shipment)) ?>"
+           target="_blank"
+           rel="noopener"
+           title="<?= $block->escapeHtml(__('Track this shipment')) ?>"
+           class="action track">
+            <span><?= $block->escapeHtml(__('Track this shipment')) ?></span>
+        </a>
+    </div>
+    <?php $tracks = $_shipment->getTracksCollection(); ?>
+    <?php  if ($tracks->count()) : ?>
+        <dl class="order-tracking" id="my-tracking-table-<?= (int) $_shipment->getId() ?>">
+            <dt class="tracking-title">
+                <?= $block->escapeHtml(__('Tracking Number(s):')) ?>
+            </dt>
+            <dd class="tracking-content">
+                <?php
+                $i = 1;
+                $_size = $tracks->count();
+                foreach ($tracks as $track) : ?>
+                    <?php if ($track->isCustom()) : ?>
+                        <?php $trackingLink = $trackingLinks ? $trackingLinks->getLink($track) : null; ?>
+                        <?php if ($trackingLink) : ?>
+                            <a href="<?= $block->escapeUrl($trackingLink->url) ?>"
+                               class="action track maxcode-tracking-link"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               title="<?= $block->escapeHtmlAttr($trackingLink->label !== ''
+                                   ? __('Track my parcel on %1', $trackingLink->label)
+                                   : __('Track my parcel on the carrier website')) ?>"><span><?= $block->escapeHtml($track->getNumber()) ?></span></a>
+                            <?php if ($trackingLink->hint !== '') : ?>
+                                <small class="maxcode-tracking-links__hint">(<?= $block->escapeHtml($trackingLink->hint) ?>)</small>
+                            <?php endif; ?>
+                        <?php else : ?>
+                            <?= $block->escapeHtml($track->getNumber()) ?>
+                        <?php endif; ?>
+                    <?php else : ?>
+                        <a href="<?= $block->escapeUrl($this->helper(Magento\Shipping\Helper\Data::class)->getTrackingPopupUrlBySalesModel($track)) ?>"
+                           target="_blank"
+                           rel="noopener"
+                           class="action track"><span><?= $block->escapeHtml($track->getNumber()) ?></span>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($i != $_size) : ?>, <?php endif; ?>
+                    <?php $i++;
+                endforeach; ?>
+            </dd>
+        </dl>
+    <?php  endif; ?>
+    <div class="table-wrapper order-items-shipment">
+        <table class="data table table-order-items shipment" id="my-shipment-table-<?= (int) $_shipment->getId() ?>">
+            <caption class="table-caption"><?= $block->escapeHtml(__('Items Shipped')) ?></caption>
+            <thead>
+                <tr>
+                    <th class="col name"><?= $block->escapeHtml(__('Product Name')) ?></th>
+                    <th class="col sku"><?= $block->escapeHtml(__('SKU')) ?></th>
+                    <th class="col qty"><?= $block->escapeHtml(__('Qty Shipped')) ?></th>
+                </tr>
+            </thead>
+            <?php $_items = $_shipment->getAllItems(); ?>
+            <?php foreach ($_items as $_item) : ?>
+                <?php if (!$_item->getOrderItem()->getParentItem()) : ?>
+                    <tbody>
+                        <?= $block->getItemHtml($_item) ?>
+                    </tbody>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </table>
+    </div>
+    <?= $block->getCommentsHtml($_shipment) ?>
+<?php endforeach; ?>

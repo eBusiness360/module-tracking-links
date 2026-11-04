@@ -1,0 +1,21 @@
+{
+    "name": "maxcode/module-tracking-links",
+    "description": "EN: Sends customers to the carrier's own tracking page from the shipment e-mail and the tracking page of a Magento 2 store, even when the tracking number was entered by hand. FR : Envoie les clients vers la page de suivi du transporteur depuis l'e-mail d'expédition et la page de suivi d'une boutique Magento 2, même quand le numéro a été saisi à la main.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "keywords": ["magento2", "shipping", "tracking", "carrier", "suivi", "colis", "transporteur"],
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "^103.0",
+        "magento/module-sales": "*",
+        "magento/module-shipping": "*",
+        "magento/module-config": "*",
+        "magento/module-store": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {
+            "Maxcode\\TrackingLinks\\": ""
+        }
+    }
+}

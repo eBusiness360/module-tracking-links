@@ -1,0 +1,28 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Maxcode\TrackingLinks\ViewModel\PopupLinks $viewModel */
+
+$viewModel = $block->getData('view_model');
+$links = $viewModel->getLinks($block->getLayout()->getBlock('shipping.tracking.popup') ?: null);
+
+if (!$links) {
+    return;
+}
+?>
+<div class="maxcode-tracking-links">
+    <?php foreach ($links as $link): ?>
+        <div class="maxcode-tracking-links__item">
+            <a class="action primary maxcode-tracking-links__button"
+               href="<?= $block->escapeUrl($link->url) ?>"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span><?= $link->label !== ''
+                    ? $block->escapeHtml(__('Track my parcel on %1', $link->label))
+                    : $block->escapeHtml(__('Track my parcel on the carrier website')) ?></span>
+            </a>
+            <?php if ($link->hint !== ''): ?>
+                <p class="maxcode-tracking-links__hint"><?= $block->escapeHtml($link->hint) ?></p>
+            <?php endif; ?>
+        </div>
+    <?php endforeach; ?>
+</div>

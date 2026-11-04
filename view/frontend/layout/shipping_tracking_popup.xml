@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ */
+
+ Page de suivi de Magento (compte client, anciens e-mails) : bouton vers le site du transporteur
+ au-dessus du détail, pour chaque numéro reconnu par une règle.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="maxcode.tracking.links"
+                   template="Maxcode_TrackingLinks::tracking/links.phtml"
+                   before="shipping.tracking.popup"
+                   cacheable="false">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Maxcode\TrackingLinks\ViewModel\PopupLinks</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

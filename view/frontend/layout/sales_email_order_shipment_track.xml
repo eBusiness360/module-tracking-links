@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ */
+
+ Donne au gabarit du bloc « numéro de suivi » de l'e-mail d'expédition l'accès au message « code postal à saisir ».
+ Le gabarit d'origine de Magento l'ignore ; un gabarit de thème peut l'utiliser.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="sales.order.email.shipment.track">
+            <arguments>
+                <argument name="maxcode_tracking_links" xsi:type="object">Maxcode\TrackingLinks\ViewModel\TrackingLinks</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>
