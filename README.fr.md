@@ -70,9 +70,7 @@ Allez dans **Boutiques > Configuration > Ventes > Paramètres d'expédition > Tr
 La première ligne dont le nom est contenu dans le titre du transporteur (et dont le format de numéro
 correspond, s'il est donné) est utilisée.
 
-<!-- Capture à ajouter : docs/images/config-table.png
 ![Le tableau des transporteurs dans la configuration](docs/images/config-table.png)
--->
 
 > **À savoir.** Les transporteurs qui demandent le code postal (GEODIS, par exemple) ne le prennent pas
 > dans l'adresse : le client le saisit sur la page du transporteur. Utilisez le message pour le dire.

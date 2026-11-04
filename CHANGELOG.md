@@ -2,6 +2,11 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.2] - 2026-11-04
+
+### Modifié
+- Documentation : capture du tableau des transporteurs dans la configuration (README en anglais et en français).
+
 ## [1.1.1] - 2026-11-04
 
 ### Corrigé

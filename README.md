@@ -68,9 +68,7 @@ Go to **Stores > Configuration > Sales > Shipping Settings > Tracking links.** O
 
 The first row whose name is contained in the carrier title (and whose number format matches, if given) is used.
 
-<!-- Capture à ajouter : docs/images/config-table.png
 ![The carriers table in the configuration](docs/images/config-table.png)
--->
 
 > **Good to know.** Carriers that ask for the postcode (GEODIS, for instance) do not take it in the
 > address: the customer types it on the carrier page. Use the message to say so.
