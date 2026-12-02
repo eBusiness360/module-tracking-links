@@ -12,6 +12,7 @@
         <sequence>
             <module name="Magento_Sales"/>
             <module name="Magento_Shipping"/>
+            <module name="Maxcode_Core"/>
         </sequence>
     </module>
 </config>

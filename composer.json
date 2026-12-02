@@ -10,7 +10,8 @@
         "magento/module-sales": "*",
         "magento/module-shipping": "*",
         "magento/module-config": "*",
-        "magento/module-store": "*"
+        "magento/module-store": "*",
+        "maxcode/module-core": "^1.0.11"
     },
     "autoload": {
         "files": ["registration.php"],
