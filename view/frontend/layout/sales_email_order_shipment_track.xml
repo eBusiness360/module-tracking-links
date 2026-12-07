@@ -7,7 +7,7 @@
  */
 
  Donne au gabarit du bloc « numéro de suivi » de l'e-mail d'expédition l'accès au message « code postal à saisir ».
- Le gabarit d'origine de Magento l'ignore ; un gabarit de thème peut l'utiliser.
+ Un gabarit de thème peut l'utiliser ; sinon Observer\AppendEmailHint ajoute le message au bloc rendu.
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">

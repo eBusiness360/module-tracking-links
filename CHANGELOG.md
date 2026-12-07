@@ -2,6 +2,14 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.4] - 2026-12-07
+
+### Ajouté
+- E-mail d'expédition : le message du transporteur (« code postal à saisir ») s'affiche aussi sans gabarit de thème adapté. C'est une ligne du tableau de suivi, sans style propre : elle prend la couleur du bloc. Un thème qui affiche déjà le message n'est pas modifié.
+
+### Corrigé
+- Reconnaissance du transporteur : les accents sont ignorés, dans le titre de l'expédition comme dans le nom de la règle. Un titre « Transport Géodis » ne donnait aucun lien avec la règle « geodis ».
+
 ## [1.1.3] - 2026-12-02 — Maxcode Core installé avec le module
 
 ### Modifié

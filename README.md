@@ -60,7 +60,7 @@ Go to **Stores > Configuration > Sales > Shipping Settings > Tracking links.** O
 
 | Column | Role |
 |---|---|
-| Name | text looked for in the carrier title of the shipment (case ignored) |
+| Name | text looked for in the carrier title of the shipment (case and accents ignored) |
 | Button name | label shown to the customer ("Track my parcel at GLS") |
 | URL | tracking address; `{number}` is replaced by the tracking number, `{postcode}` by the delivery postcode |
 | Number format | optional regular expression; a number that does not match falls back to the Magento tracking page |
@@ -81,6 +81,7 @@ The first row whose name is contained in the carrier title (and whose number for
 | `Model/LinkResolver` | picks the row for a carrier title and number, builds the address |
 | `Model/TrackLinkProvider` | gives the link of a Magento track (title, carrier, delivery postcode, store view) |
 | `Plugin/EmailTrackingUrl` | `afterGetUrl` on `Magento\Sales\Block\DataProviders\Email\Shipment\TrackingUrl` (shipment e-mail link) |
+| `Observer/AppendEmailHint` | adds the hint to the tracking block of the shipment e-mail |
 | `view/frontend/layout/shipping_tracking_popup.xml` | the button, in front of the tracking details |
 | `view/frontend/templates/shipping/items.phtml` | the account shipments list, attached to the block `shipment_items` by `sales_order_shipment` and `sales_guest_shipment` |
 
@@ -101,9 +102,11 @@ your order" in a window with its `popupWindow` widget. Breeze does not provide i
 owns; the two others come from `Magento_Shipping::tracking/link.phtml`, which a Breeze theme should override
 the same way.
 
-**E-mail.** The tracking number link of the shipment e-mail is rewritten without touching the template. To
-also show the hint (for example the postcode to type), read the block argument `maxcode_tracking_links` in
-your `Magento_Sales::email/shipment/track.phtml`.
+**E-mail.** The tracking number link of the shipment e-mail is rewritten without touching the template, and
+the hint (the postcode to enter, for instance) is added as a row of the tracking table, with no style of its
+own. To present it differently, read the `maxcode_tracking_links` block argument in your
+`Magento_Sales::email/shipment/track.phtml`: if the template prints the hint as it is (with `escapeHtml`),
+the module does not add it a second time.
 
 To stop using the module, run `bin/magento module:disable Maxcode_TrackingLinks`: Magento's own pages and
 links come back. Nothing is written to the database apart from the configuration.

@@ -76,6 +76,28 @@ class LinkResolverTest extends TestCase
         $this->assertNull($this->createResolver(self::RULES)->resolve('Other carrier', '1XAB12', null, 1));
     }
 
+    public function testAccentsAreIgnoredOnBothSides(): void
+    {
+        $rules = [
+            ['match' => 'geodis', 'url' => 'https://tracking.test/plain/{number}'],
+            ['match' => 'Chronopôst', 'url' => 'https://tracking.test/accented/{number}'],
+        ];
+        $resolver = $this->createResolver($rules);
+
+        $this->assertSame('https://tracking.test/plain/A1', $resolver->resolve('Transport Géodis', 'A1', null, 1)?->url);
+        $this->assertSame('https://tracking.test/plain/A1', $resolver->resolve('TRANSPORT GÉODIS', 'A1', null, 1)?->url);
+        // Accent saisi sous forme décomposée (« e » suivi de l'accent combinant).
+        $this->assertSame('https://tracking.test/plain/A1', $resolver->resolve("Ge\u{0301}odis", 'A1', null, 1)?->url);
+        $this->assertSame('https://tracking.test/accented/A1', $resolver->resolve('chronopost', 'A1', null, 1)?->url);
+    }
+
+    public function testTitleThatIsNotValidUtf8IsStillCompared(): void
+    {
+        $link = $this->createResolver(self::RULES)->resolve("carrier-two \xE9", 'A1', null, 1);
+
+        $this->assertNotNull($link);
+    }
+
     public function testDisabledModuleGivesNoLink(): void
     {
         $this->assertNull($this->createResolver(self::RULES, false)->resolve('carrier-one', '1XAB12', null, 1));

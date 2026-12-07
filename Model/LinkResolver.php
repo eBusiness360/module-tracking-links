@@ -62,8 +62,11 @@ class LinkResolver
             return null;
         }
 
+        $title = $this->removeAccents($carrierText);
         foreach ($this->getRules($storeId) as $rule) {
-            if (mb_stripos($carrierText, $rule['match']) === false || !$this->matchesFormat($rule['pattern'], $number)) {
+            if (mb_stripos($title, $this->removeAccents($rule['match'])) === false
+                || !$this->matchesFormat($rule['pattern'], $number)
+            ) {
                 continue;
             }
 
@@ -79,6 +82,23 @@ class LinkResolver
         }
 
         return null;
+    }
+
+    /**
+     * Texte sans accents, pour que « Géodis » et « Geodis » soient reconnus l'un comme l'autre.
+     *
+     * @param string $text Titre du transporteur ou nom d'une règle.
+     *
+     * @return string Le texte inchangé s'il n'est pas en UTF-8 valide.
+     */
+    private function removeAccents(string $text): string
+    {
+        $decomposed = \Normalizer::normalize($text, \Normalizer::FORM_D);
+        if ($decomposed === false) {
+            return $text;
+        }
+
+        return (string) preg_replace('/[\x{0300}-\x{036F}]/u', '', $decomposed);
     }
 
     /**

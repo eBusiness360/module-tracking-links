@@ -61,7 +61,7 @@ Allez dans **Boutiques > Configuration > Ventes > Paramètres d'expédition > Tr
 
 | Colonne | Rôle |
 |---|---|
-| Nom | texte recherché dans le titre du transporteur de l'expédition (casse ignorée) |
+| Nom | texte recherché dans le titre du transporteur de l'expédition (casse et accents ignorés) |
 | Nom du bouton | libellé montré au client (« Suivre mon colis chez GLS ») |
 | URL | adresse de suivi ; `{number}` est remplacé par le numéro de suivi, `{postcode}` par le code postal de livraison |
 | Format du numéro | expression régulière facultative ; un numéro qui ne correspond pas retombe sur la page de suivi de Magento |
@@ -83,6 +83,7 @@ correspond, s'il est donné) est utilisée.
 | `Model/LinkResolver` | choisit la ligne pour un titre de transporteur et un numéro, construit l'adresse |
 | `Model/TrackLinkProvider` | donne le lien d'un suivi Magento (titre, transporteur, code postal de livraison, vue boutique) |
 | `Plugin/EmailTrackingUrl` | `afterGetUrl` sur `Magento\Sales\Block\DataProviders\Email\Shipment\TrackingUrl` (lien de l'e-mail d'expédition) |
+| `Observer/AppendEmailHint` | ajoute l'indication au bloc de suivi de l'e-mail d'expédition |
 | `view/frontend/layout/shipping_tracking_popup.xml` | le bouton, devant le détail du suivi |
 | `view/frontend/templates/shipping/items.phtml` | la liste des livraisons du compte, rattachée au bloc `shipment_items` par `sales_order_shipment` et `sales_guest_shipment` |
 
@@ -104,9 +105,11 @@ liens (`href="#"`) ne font rien. Le gabarit de ce module emploie de vrais liens 
 dont il s'occupe ; les deux autres viennent de `Magento_Shipping::tracking/link.phtml`, qu'un thème Breeze
 doit surcharger de la même façon.
 
-**E-mail.** Le lien du numéro de suivi de l'e-mail d'expédition est réécrit sans toucher au gabarit. Pour
-afficher aussi l'indication (par exemple le code postal à saisir), lisez l'argument de bloc
-`maxcode_tracking_links` dans votre `Magento_Sales::email/shipment/track.phtml`.
+**E-mail.** Le lien du numéro de suivi de l'e-mail d'expédition est réécrit sans toucher au gabarit, et
+l'indication (par exemple le code postal à saisir) est ajoutée en ligne du tableau de suivi, sans style
+propre. Pour la présenter autrement, lisez l'argument de bloc `maxcode_tracking_links` dans votre
+`Magento_Sales::email/shipment/track.phtml` : si le gabarit affiche l'indication telle quelle (avec
+`escapeHtml`), le module ne l'ajoute pas une seconde fois.
 
 Pour ne plus utiliser le module : `bin/magento module:disable Maxcode_TrackingLinks`, et les pages et liens de
 Magento reviennent. Rien n'est écrit en base en dehors de la configuration.
