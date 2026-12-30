@@ -41,7 +41,7 @@ account the number is shown as **plain text**.
 ## Installation
 
 ```bash
-composer require maxcode/module-tracking-links
+composer require "maxcode/module-tracking-links:*"
 bin/magento module:enable Maxcode_TrackingLinks
 bin/magento setup:upgrade
 bin/magento setup:di:compile
