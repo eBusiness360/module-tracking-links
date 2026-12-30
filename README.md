@@ -41,13 +41,18 @@ account the number is shown as **plain text**.
 ## Installation
 
 ```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-tracking-links:*"
-bin/magento module:enable Maxcode_TrackingLinks
 bin/magento setup:upgrade
 bin/magento setup:di:compile
-bin/magento setup:static-content:deploy -f
+bin/magento setup:static-content:deploy fr_FR en_US
 bin/magento cache:flush
+bin/magento maintenance:disable
 ```
+
+- **Update**: the same commands, with `composer update "maxcode/*"` instead of the `composer require` line.
+- Replace `fr_FR en_US` with the languages of your store and its admin.
+- Developer mode: skip `setup:di:compile` and `setup:static-content:deploy`.
 
 The static content step is only for the small stylesheet of the admin table.
 
